@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Canım Teyzeme Sürpriz ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #d81b60;
+            --secondary: #ff85a2;
+            --bg: #fff5f7;
+            --text: #2c3e50;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- GİRİŞ VE OYUN EKRANI --- */
+        #game-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--secondary), #ffb3c1);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: 0.8s ease-in-out;
+        }
+
+        #game-overlay h2 {
+            font-family: 'Dancing Script', cursive;
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        input[type="number"] {
+            padding: 15px;
+            border-radius: 15px;
+            border: none;
+            width: 100px;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            outline: none;
+        }
+
+        .btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #gift-box {
+            font-size: 120px;
+            cursor: pointer;
+            display: none;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* --- ANA İÇERİK --- */
+        #main-content {
+            display: none;
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary);
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 40px 0 10px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .highlight { color: var(--primary); font-weight: 600; }
+
+        /* Galeri Düzeni */
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .gallery-item {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+        }
+
+        .caption {
+            padding: 15px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #555;
+        }
+
+        /* Lightbox (Foto Büyütme) */
+        #lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 20000;
+            padding: 20px;
+        }
+
+        #lightbox img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 10px;
+        }
+
+        #l-text {
+            color: white;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Arka Plan Kalpleri */
+        .heart {
+            position: fixed;
+            color: var(--secondary);
+            pointer-events: none;
+            z-index: -1;
+            animation: fly 5s linear forwards;
+        }
+
+        @keyframes fly {
+            to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="music" loop>
+        <source src="@BillieEilish  - WILDFLOWER (Lyrics).mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="game-overlay">
+        <div id="step-1">
+            <h2>Teyzeciğim, Bu Yıl Kaçıncı Mutlu Yaşın? ❤️</h2>
+            <input type="number" id="age-input" placeholder="Yaşın">
+            <br>
+            <button class="btn" onclick="startBoxGame()">Sürprizi Hazırla!</button>
+        </div>
+
+        <div id="step-2" style="display:none;">
+            <div id="gift-box" onclick="handleBoxClick()">🎁</div>
+            <p style="color:white; font-weight:bold; margin-top:20px;">
+                Hediye Paketini Açmak İçin <span id="count-display">0</span> Kez Dokun!
+            </p>
+        </div>
+    </div>
+
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="l-img" src="">
+        <p id="l-text"></p>
+        <p style="color:rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 10px;">Kapatmak için dokun</p>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h1>İyi Ki Doğdun Teyze!</h1>
+        </header>
+
+        <div class="glass-card">
+            Canım Teyzem, yeni yaşın sana tüm güzellikleri getirsin.İyi-kötü her zaman güzel günler geçirdik.Ya bizim teyzemiz olmasaydın öyle bir Dünya düşünemiyorum...
+            <span class="highlight">ALLAH SANA UZUN VE HAYIRLI ÖMÜRLER VERSİN.</span> 
+            Seni çok seviyoruz.İyi ki doğdun iyi ki varsın:
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz.jpeg', 'Gülüşün dünyaya bedel!')">
+                <img src="fotolar/teyz.jpeg">
+                <p class="caption">Gülüşün dünyaya bedel! 🌸</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz2.jpeg', 'Cavbelek')">
+                <img src="fotolar/teyz2.jpeg">
+                <p class="caption"> Bavo'nun Değerli Cavbeleki(nasıl yazılıyor bilmiyorum) ✨</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz3.jpeg', 'Seninle her şey daha güzel.')">
+                <img src="fotolar/teyz3.jpeg">
+                <p class="caption">Seninle her şey daha güzel. 💖</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz4.jpeg', 'Ailemizin kalbi sensin.')">
+                <img src="fotolar/teyz4.jpeg">
+                <p class="caption">Ailemizin kalbi sensin. 🏠</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz5.jpeg', 'En tatlı anılarımızdan...')">
+                <img src="fotolar/teyz5.jpeg">
+                <p class="caption">En tatlı anılarından... 🍬</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz6.jpeg', 'Senin yerin hep apayrı.')">
+                <img src="fotolar/teyz6.jpeg">
+                <p class="caption">Senin yerin hep apayrı. 💎</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz7.jpeg', 'Yüzündeki gülücük hiç eksik olmasın.')">
+                <img src="fotolar/teyz7.jpeg">
+                <p class="caption">Yüzündeki gülücük hiç eksik olmasın. 😊</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz8.jpeg', 'Allah seni başımızdan eksik etmesin.')">
+                <img src="fotolar/teyz8.jpeg">
+                <p class="caption">Allah seni başımızdan eksik etmesin. 🙏</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz9.jpeg', 'Çocuklarınla hayatın mutluluğunu taşıyorsun.')">
+                <img src="fotolar/teyz9.jpeg">
+                <p class="caption">Çocuklarınla hayatın mutluluğunu taşıyorsun.</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz10.jpeg', 'Nice mutlu senelere!')">
+                <img src="fotolar/teyz10.jpeg">
+                <p class="caption">Nice mutlu senelere! 🎊</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz11.jpeg', 'Canım teyzem benim.')">
+                <img src="fotolar/teyz11.jpeg">
+                <p class="caption">Canım teyzem benim. 🧸</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz12.jpeg', 'Hayatının anlamıyla ömür boyu mutluluk')">
+                <img src="fotolar/teyz12.jpeg">
+                <p class="caption">Hayatının anlamıyla ömür boyu mutluluk 🌿</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz13.jpeg', 'Sevdiceğin ile yeni yaşın.')">
+                <img src="fotolar/teyz13.jpeg">
+                <p class="caption">Sevdiceğin ile yeni yaşın.</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz14.jpeg', 'Üçlü kızlar çok yaşarlar')">
+                <img src="fotolar/teyz14.jpeg">
+                <p class="caption">Üçlü kızlar çok yaşarlar 🔗</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz15.jpeg', 'Kardeşlerin senin herşeyin onlarla huzur buluyorsun.')">
+                <img src="fotolar/teyz15.jpeg">
+                <p class="caption">Kardeşlerin senin herşeyin onlarla huzur buluyorsun.🥇</p>
+            </div>
+
+            <div class="gallery-item" onclick="showPhoto('fotolar/teyz16.jpeg', 'Seni sonsuza dek çok seveceğiz.')">
+                <img src="fotolar/teyz16.jpeg">
+                <p class="caption">O günden bu günlere...Hayat su gibidir...Allah gönlünden geçenleri sana versin teyzecim.Hep mutlu ol daima iyi ol. ❤️✨</p>
+            </div>
+        </div>
+
+        <footer>
+            Seni çok seven ve sana sürpriz yapmak isteyen yeğenin tarafından hazırlandı... ❤️
+        </footer>
+    </div>
+
+    <script>
+        let targetAge = 0;
+        let currentClicks = 0;
+
+        function startBoxGame() {
+            const val = document.getElementById('age-input').value;
+            if(val < 1) { alert("Lütfen yaşını yazar mısın?"); return; }
+            targetAge = parseInt(val);
+            document.getElementById('count-display').innerText = targetAge;
+            document.getElementById('step-1').style.display = 'none';
+            document.getElementById('step-2').style.display = 'block';
+            document.getElementById('gift-box').style.display = 'block';
+        }
+
+        function handleBoxClick() {
+            currentClicks++;
+            const remaining = targetAge - currentClicks;
+            document.getElementById('count-display').innerText = remaining;
+
+            // Sarsılma efekti
+            const box = document.getElementById('gift-box');
+            box.style.transform = 'scale(1.2) rotate(10deg)';
+            setTimeout(() => box.style.transform = 'scale(1) rotate(0deg)', 100);
+
+            if(currentClicks >= targetAge) {
+                confetti({ particleCount: 200, spread: 70, origin: { y: 0.6 } });
+                document.getElementById('music').play();
+                document.getElementById('game-overlay').style.transform = 'translateY(-100%)';
+                setTimeout(() => {
+                    document.getElementById('game-overlay').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                }, 800);
+            }
+        }
+
+        function showPhoto(src, text) {
+            document.getElementById('l-img').src = src;
+            document.getElementById('l-text').innerText = text;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        // Arka plan kalp yağmuru
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 1000);
+    </script>
+</body>
+</html>
